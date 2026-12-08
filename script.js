@@ -2,9 +2,9 @@
   "use strict";
 
   const CHARSETS = {
-    uppercase: "ABCDEFGHJKLMNPQRSTUVWXYZ",
-    lowercase: "abcdefghijkmnopqrstuvwxyz",
-    numbers: "23456789",
+    uppercase: "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+    lowercase: "abcdefghijklmnopqrstuvwxyz",
+    numbers: "0123456789",
     symbols: "!@#$%^&*()_+{}[]:;<>,.?/~-=|"
   };
 
