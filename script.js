@@ -193,25 +193,16 @@
       };
     }
 
-    const hasCharacterType =
-      options.includeUppercase ||
-      options.includeLowercase ||
-      options.includeNumbers ||
-      options.includeSymbols;
-
-    if (!hasCharacterType) {
-      return {
-        message: "Select at least one character type before generating a password.",
-        invalidFields: invalidCharacterTypeFields,
-        focusElement: elements.includeUppercase
-      };
-    }
-
+    // Custom characters alone are a valid pool; only an empty pool is an error.
     if (!selection.pool) {
+      const hasTypedCharacters = normalizeExtraCharacters(options.extraCharacters).length > 0;
+
       return {
-        message: "Your current settings do not produce any valid characters. Add more options or remove exclusions.",
-        invalidFields: [elements.extraCharacters],
-        focusElement: elements.extraCharacters
+        message: hasTypedCharacters
+          ? "All of your custom characters are excluded as similar-looking. Add other characters, select a character type, or turn off the exclusion."
+          : "Select at least one character type or enter custom characters before generating a password.",
+        invalidFields: [...invalidCharacterTypeFields, elements.extraCharacters],
+        focusElement: hasTypedCharacters ? elements.extraCharacters : elements.includeUppercase
       };
     }
 
@@ -343,10 +334,10 @@
     const selectedTypeCount = getSelectedTypeCount(options);
     const hasExtraCharacters = normalizeExtraCharacters(options.extraCharacters).length > 0;
 
-    if (selectedTypeCount === 0) {
+    if (selectedTypeCount === 0 && !hasExtraCharacters) {
       return {
         label: "Unavailable",
-        description: "Select at least one character type to estimate strength.",
+        description: "Select a character type or enter custom characters to estimate strength.",
         width: "0%",
         tone: "empty"
       };
