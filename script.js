@@ -412,7 +412,6 @@
 
       showStatusMessage("Password copied to your clipboard.");
       elements.copyButton.textContent = "Copied!";
-      elements.copyButton.disabled = true;
 
       if (state.copyButtonTimer) {
         window.clearTimeout(state.copyButtonTimer);
@@ -420,7 +419,6 @@
 
       state.copyButtonTimer = window.setTimeout(() => {
         elements.copyButton.textContent = originalLabel;
-        elements.copyButton.disabled = false;
       }, 1600);
 
       return;
