@@ -2,34 +2,42 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
   <title>Password Generator | Privacy-First Client-Side Tool</title>
   <meta name="description" content="Generate strong random passwords locally in your browser. Privacy-first, fast, accessible, and completely client-side.">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="index,follow,max-image-preview:large">
   <meta name="theme-color" media="(prefers-color-scheme: light)" content="#faf9ff">
   <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000000">
-  <link rel="canonical" href="https://your-username.github.io/password-generator/">
+  <link rel="canonical" href="https://iamyvj.github.io/password-generator/">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
 
   <meta property="og:type" content="website">
   <meta property="og:title" content="Password Generator">
   <meta property="og:description" content="Create strong random passwords in your browser. Fully client-side and privacy-first.">
-  <meta property="og:url" content="https://your-username.github.io/password-generator/">
+  <meta property="og:url" content="https://iamyvj.github.io/password-generator/">
   <meta property="og:site_name" content="Password Generator">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="https://iamyvj.github.io/password-generator/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Password Generator: strong passwords, built in your browser.">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Password Generator">
   <meta name="twitter:description" content="Generate secure passwords locally — nothing leaves your browser.">
+  <meta name="twitter:image" content="https://iamyvj.github.io/password-generator/og-image.png">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <script src="theme-init.js"></script>
 
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "name": "Password Generator",
-    "url": "https://your-username.github.io/password-generator/",
+    "url": "https://iamyvj.github.io/password-generator/",
     "description": "A privacy-first random password generator that runs entirely in the browser.",
     "applicationCategory": "SecurityApplication",
     "operatingSystem": "Any",
@@ -44,13 +52,12 @@
   <!-- ── Fixed topbar ── -->
   <header class="topbar">
     <div class="container topbar-inner">
-      <span class="brand" aria-label="Password Generator">Password Generator</span>
+      <span class="brand">Password Generator</span>
 
       <button
         id="theme-toggle"
         class="theme-btn"
         type="button"
-        aria-pressed="false"
         aria-label="Switch to dark mode"
       >
         <span id="theme-icon" aria-hidden="true">☾</span>
@@ -94,9 +101,9 @@
           </article>
 
           <article class="landing-card">
-            <p class="card-eyebrow">Guarantee</p>
-            <h2>Nothing leaves your browser</h2>
-            <p>Passwords are generated locally in your browser and never leave your device, session, or memory.</p>
+            <p class="card-eyebrow">Randomness</p>
+            <h2>Cryptographically secure</h2>
+            <p>Every character is picked with your browser's Web Crypto API, using unbiased sampling — never a predictable pseudo-random generator.</p>
           </article>
 
         </div>
@@ -143,7 +150,7 @@
                     placeholder="Your password will appear here…"
                     aria-describedby="output-help status-message validation-message"
                   ></textarea>
-                  <p id="output-help" class="hint">Click to select all. Use Copy to send to clipboard.</p>
+                  <p id="output-help" class="hint">Updates when you change settings. Click to select all, or use Copy.</p>
                 </div>
               </div>
 
@@ -154,9 +161,9 @@
                 <div class="setting-block">
                   <div class="setting-header">
                     <label for="password-length">Length</label>
-                    <output id="length-value" for="password-length" class="value-badge" aria-live="polite">16</output>
+                    <span id="length-value" class="value-badge" aria-hidden="true">16</span>
                   </div>
-                  <input id="password-length" name="password-length" type="range" min="8" max="64" value="16">
+                  <input id="password-length" name="password-length" type="range" min="8" max="64" value="16" aria-describedby="strength-text">
                   <div class="range-ends" aria-hidden="true"><span>8</span><span>64</span></div>
                 </div>
 
@@ -205,7 +212,7 @@
                       placeholder="_-@#"
                       aria-describedby="extra-help"
                     >
-                    <p id="extra-help" class="hint">Optional — spaces ignored, duplicates removed.</p>
+                    <p id="extra-help" class="hint">Optional — spaces ignored, duplicates removed. Can be used on its own.</p>
                   </div>
                 </div>
 
@@ -217,7 +224,7 @@
                   <div class="strength-track" aria-hidden="true">
                     <span id="strength-meter-fill" class="strength-fill" data-strength="empty"></span>
                   </div>
-                  <p id="strength-text" class="hint" aria-live="polite">Estimated strength updates as you change settings.</p>
+                  <p id="strength-text" class="hint">Estimated strength updates as you change settings.</p>
                 </div>
 
                 <!-- Feedback -->
@@ -239,19 +246,17 @@
 
       </div>
     </div>
-
-    <!-- Footer lives inside main so it's below the generator -->
-    <footer class="site-footer">
-      <div class="container footer-inner">
-        <p>
-          Developed by
-          <a href="https://iamyvj.github.io" target="_blank" rel="noopener noreferrer">Yashvardhan Jain</a>
-          — privacy-first, client-side password generator.
-        </p>
-      </div>
-    </footer>
-
   </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>
+        Developed by
+        <a href="https://iamyvj.github.io" target="_blank" rel="noopener noreferrer">Yashvardhan Jain</a>
+        — privacy-first, client-side password generator.
+      </p>
+    </div>
+  </footer>
 
   <script src="script.js"></script>
 </body>
