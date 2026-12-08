@@ -289,7 +289,10 @@
   }
 
   function pickRandomCharacter(characters) {
-    return characters.charAt(getRandomInt(characters.length));
+    // Index by code point, not UTF-16 unit, so emoji and other astral
+    // characters are never split into lone surrogates.
+    const codePoints = Array.from(characters);
+    return codePoints[getRandomInt(codePoints.length)];
   }
 
   function shuffleCharacters(characters) {
