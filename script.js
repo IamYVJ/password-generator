@@ -74,10 +74,9 @@
     document.documentElement.setAttribute("data-theme", theme);
 
     const isDark = theme === "dark";
-    elements.themeToggle.setAttribute("aria-pressed", String(isDark));
     elements.themeToggle.setAttribute(
       "aria-label",
-      isDark ? "Switch to light theme" : "Switch to dark theme"
+      isDark ? "Switch to light mode" : "Switch to dark mode"
     );
     elements.themeToggleText.textContent = isDark ? "Light mode" : "Dark mode";
     elements.themeIcon.textContent = isDark ? "☀" : "☾";
