@@ -439,7 +439,7 @@
     }
 
     if (copied) {
-      const originalLabel = "Copy Password";
+      const originalLabel = "Copy";
 
       showStatusMessage("Password copied to your clipboard.");
       elements.copyButton.textContent = "Copied!";
