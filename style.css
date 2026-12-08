@@ -29,7 +29,7 @@
     --surface:      #0c0c10;
     --surface-2:    #13121a;
     --text:         #ece8ff;
-    --text-2:       #7a7290;
+    --text-2:       #8a82a1;
     --border:       rgba(167, 139, 250, 0.11);
     --border-on:    rgba(167, 139, 250, 0.3);
     --accent:       #a78bfa;
@@ -66,7 +66,7 @@ html[data-theme="dark"] {
   --surface:      #0c0c10;
   --surface-2:    #13121a;
   --text:         #ece8ff;
-  --text-2:       #7a7290;
+  --text-2:       #8a82a1;
   --border:       rgba(167, 139, 250, 0.11);
   --border-on:    rgba(167, 139, 250, 0.3);
   --accent:       #a78bfa;
