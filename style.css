@@ -726,7 +726,8 @@ input[type="text"]::placeholder {
   border: 0;
 }
 
-[aria-invalid="true"] {
+[aria-invalid="true"],
+.chip:has(input[aria-invalid="true"]) {
   border-color: var(--err) !important;
   box-shadow: 0 0 0 3px rgba(251, 113, 133, 0.15);
 }
