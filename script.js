@@ -432,43 +432,56 @@
     showStatusMessage("Copy failed. The password has been selected so you can copy it manually.");
   }
 
-  function handleGenerate(event) {
-    if (event) {
-      event.preventDefault();
-    }
-
+  // Regenerates the password from the current settings. Settings changes
+  // regenerate silently so the shown password always matches the settings.
+  function regeneratePassword({ announce }) {
     clearValidationMessage();
 
     const options = getOptions();
     const selection = getSelectedSets(options);
     const validation = validateOptions(options, selection);
 
+    updateStrengthUI();
+
     if (validation) {
-      showValidationMessage(validation);
-      updateStrengthUI();
+      // Clear the old password so a value that no longer matches the
+      // settings cannot be copied by mistake.
+      elements.passwordOutput.value = "";
+      showValidationMessage(announce ? validation : { ...validation, focusElement: null });
       return;
     }
 
-    const password = generatePassword(options, selection);
-    elements.passwordOutput.value = password;
-    showStatusMessage("New password generated locally in your browser.");
-    updateStrengthUI();
+    elements.passwordOutput.value = generatePassword(options, selection);
+
+    if (announce) {
+      showStatusMessage("New password generated locally in your browser.");
+    }
+  }
+
+  function handleGenerate(event) {
+    if (event) {
+      event.preventDefault();
+    }
+
+    regeneratePassword({ announce: true });
+  }
+
+  function handleSettingsChange() {
+    regeneratePassword({ announce: false });
   }
 
   function init() {
     applyTheme(getInitialTheme());
     subscribeToSystemThemeChanges();
     updateLengthValue();
-    updateStrengthUI();
-    handleGenerate();
+    handleSettingsChange();
 
     elements.themeToggle.addEventListener("click", handleThemeToggle);
     elements.form.addEventListener("submit", handleGenerate);
     elements.copyButton.addEventListener("click", copyPassword);
     elements.passwordLength.addEventListener("input", () => {
       updateLengthValue();
-      clearValidationMessage();
-      updateStrengthUI();
+      handleSettingsChange();
     });
 
     [
@@ -478,16 +491,10 @@
       elements.includeSymbols,
       elements.excludeSimilar
     ].forEach((input) => {
-      input.addEventListener("change", () => {
-        clearValidationMessage();
-        updateStrengthUI();
-      });
+      input.addEventListener("change", handleSettingsChange);
     });
 
-    elements.extraCharacters.addEventListener("input", () => {
-      clearValidationMessage();
-      updateStrengthUI();
-    });
+    elements.extraCharacters.addEventListener("input", handleSettingsChange);
 
     elements.passwordOutput.addEventListener("focus", selectPasswordOutput);
     elements.passwordOutput.addEventListener("click", selectPasswordOutput);
