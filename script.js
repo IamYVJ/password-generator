@@ -372,9 +372,18 @@
   }
 
   function fallbackCopy() {
+    const previouslyFocused = document.activeElement;
+
     try {
       selectPasswordOutput();
-      return document.execCommand("copy");
+      const copied = document.execCommand("copy");
+
+      // Return focus to where it was (usually the copy button) on success.
+      if (copied && previouslyFocused && typeof previouslyFocused.focus === "function") {
+        previouslyFocused.focus();
+      }
+
+      return copied;
     } catch {
       return false;
     }
