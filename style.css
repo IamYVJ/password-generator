@@ -340,6 +340,7 @@ h2 {
 ───────────────────────────── */
 #generator {
   padding: 3rem 0 0;
+  scroll-margin-top: var(--topbar-h);
 }
 
 .generator-wrap {
