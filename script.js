@@ -108,7 +108,6 @@
 
   function updateLengthValue() {
     const value = elements.passwordLength.value;
-    elements.lengthValue.value = value;
     elements.lengthValue.textContent = value;
   }
 

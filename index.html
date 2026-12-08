@@ -156,9 +156,9 @@
                 <div class="setting-block">
                   <div class="setting-header">
                     <label for="password-length">Length</label>
-                    <output id="length-value" for="password-length" class="value-badge" aria-live="polite">16</output>
+                    <span id="length-value" class="value-badge" aria-hidden="true">16</span>
                   </div>
-                  <input id="password-length" name="password-length" type="range" min="8" max="64" value="16">
+                  <input id="password-length" name="password-length" type="range" min="8" max="64" value="16" aria-describedby="strength-text">
                   <div class="range-ends" aria-hidden="true"><span>8</span><span>64</span></div>
                 </div>
 
@@ -219,7 +219,7 @@
                   <div class="strength-track" aria-hidden="true">
                     <span id="strength-meter-fill" class="strength-fill" data-strength="empty"></span>
                   </div>
-                  <p id="strength-text" class="hint" aria-live="polite">Estimated strength updates as you change settings.</p>
+                  <p id="strength-text" class="hint">Estimated strength updates as you change settings.</p>
                 </div>
 
                 <!-- Feedback -->
