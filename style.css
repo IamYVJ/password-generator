@@ -16,6 +16,11 @@
   --ok:           #5b21b6;
   --err:          #be123c;
   --shadow:       0 24px 80px rgba(109, 40, 217, 0.10);
+  --strength-very-weak: #e11d48;
+  --strength-fair: #ea580c;
+  --strength-good: #ca8a04;
+  --strength-strong: #16a34a;
+  --strength-very-strong: #047857;
   --topbar-h:     3.75rem;
   --r:            1.5rem;
   --r-sm:         0.85rem;
@@ -39,6 +44,11 @@
     --ok:           #c4b5fd;
     --err:          #fb7185;
     --shadow:       0 32px 80px rgba(0, 0, 0, 0.6);
+    --strength-very-weak: #fb7185;
+    --strength-fair: #fb923c;
+    --strength-good: #facc15;
+    --strength-strong: #4ade80;
+    --strength-very-strong: #34d399;
     color-scheme: dark;
   }
 }
@@ -58,6 +68,11 @@ html[data-theme="light"] {
   --ok:           #5b21b6;
   --err:          #be123c;
   --shadow:       0 24px 80px rgba(109, 40, 217, 0.10);
+  --strength-very-weak: #e11d48;
+  --strength-fair: #ea580c;
+  --strength-good: #ca8a04;
+  --strength-strong: #16a34a;
+  --strength-very-strong: #047857;
   color-scheme: light;
 }
 
@@ -76,6 +91,11 @@ html[data-theme="dark"] {
   --ok:           #c4b5fd;
   --err:          #fb7185;
   --shadow:       0 32px 80px rgba(0, 0, 0, 0.6);
+  --strength-very-weak: #fb7185;
+  --strength-fair: #fb923c;
+  --strength-good: #facc15;
+  --strength-strong: #4ade80;
+  --strength-very-strong: #34d399;
   color-scheme: dark;
 }
 
@@ -653,11 +673,11 @@ input[type="text"]::placeholder {
   transition: width 320ms cubic-bezier(0.4,0,0.2,1), background-color 320ms ease;
 }
 .strength-fill[data-strength="empty"]       { width: 0%;   background: transparent; }
-.strength-fill[data-strength="very-weak"]   { width: 20%;  background: #5b21b6; }
-.strength-fill[data-strength="fair"]        { width: 40%;  background: #7c3aed; }
-.strength-fill[data-strength="good"]        { width: 60%;  background: #8b5cf6; }
-.strength-fill[data-strength="strong"]      { width: 80%;  background: #a78bfa; }
-.strength-fill[data-strength="very-strong"] { width: 100%; background: #c4b5fd; }
+.strength-fill[data-strength="very-weak"]   { width: 20%;  background: var(--strength-very-weak); }
+.strength-fill[data-strength="fair"]        { width: 40%;  background: var(--strength-fair); }
+.strength-fill[data-strength="good"]        { width: 60%;  background: var(--strength-good); }
+.strength-fill[data-strength="strong"]      { width: 80%;  background: var(--strength-strong); }
+.strength-fill[data-strength="very-strong"] { width: 100%; background: var(--strength-very-strong); }
 
 /* ─────────────────────────────
    Feedback block
