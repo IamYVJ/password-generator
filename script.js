@@ -321,78 +321,44 @@
     return shuffleCharacters(passwordCharacters).join("");
   }
 
-  function getSelectedTypeCount(options) {
-    return [
-      options.includeUppercase,
-      options.includeLowercase,
-      options.includeNumbers,
-      options.includeSymbols
-    ].filter(Boolean).length;
-  }
+  // Strength levels by estimated entropy in bits (length x log2(pool size)).
+  const STRENGTH_LEVELS = [
+    { minBits: 0, label: "very weak", tone: "very-weak", advice: "Increase the length or add more character types." },
+    { minBits: 45, label: "fair", tone: "fair", advice: "A longer password or more character types would improve it." },
+    { minBits: 60, label: "good", tone: "good", advice: "A solid baseline for many uses." },
+    { minBits: 80, label: "strong", tone: "strong", advice: "Hard to brute-force with current hardware." },
+    { minBits: 100, label: "very strong", tone: "very-strong", advice: "Far beyond practical brute-force attacks." }
+  ];
 
-  function estimateStrength(options) {
-    const selectedTypeCount = getSelectedTypeCount(options);
-    const hasExtraCharacters = normalizeExtraCharacters(options.extraCharacters).length > 0;
+  function estimateStrength(options, selection) {
+    const poolSize = Array.from(selection.pool).length;
 
-    if (selectedTypeCount === 0 && !hasExtraCharacters) {
+    if (poolSize === 0) {
       return {
-        label: "Unavailable",
         description: "Select a character type or enter custom characters to estimate strength.",
-        width: "0%",
         tone: "empty"
       };
     }
 
-    let score = 0;
+    const bits = options.length * Math.log2(poolSize);
+    let level = STRENGTH_LEVELS[0];
 
-    if (options.length >= 10) score += 1;
-    if (options.length >= 14) score += 1;
-    if (selectedTypeCount >= 3 || (selectedTypeCount >= 2 && hasExtraCharacters)) score += 1;
-    if ((selectedTypeCount >= 4 || (selectedTypeCount >= 3 && hasExtraCharacters)) && options.length >= 16) {
-      score += 1;
-    }
-
-    const levels = [
-      {
-        label: "Very weak",
-        description: "Estimated strength: very weak. Increase the length or add more character variety.",
-        width: "20%",
-        tone: "very-weak"
-      },
-      {
-        label: "Fair",
-        description: "Estimated strength: fair. A longer password or more character types would improve it.",
-        width: "40%",
-        tone: "fair"
-      },
-      {
-        label: "Good",
-        description: "Estimated strength: good. This is a solid baseline for many uses.",
-        width: "60%",
-        tone: "good"
-      },
-      {
-        label: "Strong",
-        description: "Estimated strength: strong. Good length and character variety are selected.",
-        width: "80%",
-        tone: "strong"
-      },
-      {
-        label: "Very strong",
-        description: "Estimated strength: very strong. Length and character variety are both high.",
-        width: "100%",
-        tone: "very-strong"
+    STRENGTH_LEVELS.forEach((candidate) => {
+      if (bits >= candidate.minBits) {
+        level = candidate;
       }
-    ];
+    });
 
-    return levels[Math.min(score, levels.length - 1)];
+    return {
+      description: `Estimated strength: ${level.label} (about ${Math.round(bits)} bits of entropy). ${level.advice}`,
+      tone: level.tone
+    };
   }
 
   function updateStrengthUI() {
     const options = getOptions();
-    const strength = estimateStrength(options);
+    const strength = estimateStrength(options, getSelectedSets(options));
 
-    elements.strengthMeterFill.style.width = strength.width;
     elements.strengthMeterFill.dataset.strength = strength.tone;
     elements.strengthText.textContent = strength.description;
   }
