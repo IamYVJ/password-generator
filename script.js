@@ -185,6 +185,14 @@
       elements.includeSymbols
     ];
 
+    if (!hasSecureRandom()) {
+      return {
+        message: "This browser cannot generate secure random numbers, so no password was created. Please use an up-to-date browser.",
+        invalidFields: [],
+        focusElement: null
+      };
+    }
+
     const hasCharacterType =
       options.includeUppercase ||
       options.includeLowercase ||
@@ -271,21 +279,27 @@
       return 0;
     }
 
-    if (window.crypto && typeof window.crypto.getRandomValues === "function") {
-      const randomValues = new Uint32Array(1);
-      const maxUint32 = 0x100000000;
-      const limit = Math.floor(maxUint32 / max) * max;
-      let randomNumber;
-
-      do {
-        window.crypto.getRandomValues(randomValues);
-        randomNumber = randomValues[0];
-      } while (randomNumber >= limit);
-
-      return randomNumber % max;
+    // Never fall back to Math.random(): it is not suitable for passwords.
+    if (!hasSecureRandom()) {
+      throw new Error("Secure random number generation is unavailable.");
     }
 
-    return Math.floor(Math.random() * max);
+    const randomValues = new Uint32Array(1);
+    const maxUint32 = 0x100000000;
+    const limit = Math.floor(maxUint32 / max) * max;
+    let randomNumber;
+
+    // Rejection sampling avoids modulo bias.
+    do {
+      window.crypto.getRandomValues(randomValues);
+      randomNumber = randomValues[0];
+    } while (randomNumber >= limit);
+
+    return randomNumber % max;
+  }
+
+  function hasSecureRandom() {
+    return Boolean(window.crypto && typeof window.crypto.getRandomValues === "function");
   }
 
   function pickRandomCharacter(characters) {
