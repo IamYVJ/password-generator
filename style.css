@@ -733,6 +733,19 @@ input[type="text"]::placeholder {
   font-size: 0.92rem;
 }
 
+/* Fine print under the credit line. No `display` here on purpose: it would
+   override the `hidden` attribute and show a bare "— visitors" whenever the
+   count request is blocked or fails. */
+.site-footer .visitor-counter {
+  margin-top: 0.4rem;
+  font-size: 0.82rem;
+}
+.visitor-count { font-variant-numeric: tabular-nums; }
+
+/* The reset's `img { display: block }` would otherwise beat `hidden` on the
+   visit-beacon pixel and give it a line of layout. Hidden images still load. */
+img[hidden] { display: none; }
+
 /* ─────────────────────────────
    Utilities
 ───────────────────────────── */
