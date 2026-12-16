@@ -28,9 +28,10 @@ Live site → [iamyvj.github.io/password-generator](https://iamyvj.github.io/pas
 - Accessible: keyboard-friendly controls, screen-reader labels, and WCAG AA text contrast in both themes
 
 ### Privacy
-- All generation logic runs in the browser — no server, no API, no storage
-- Nothing is logged, transmitted, or persisted beyond the current tab
-- A Content-Security-Policy with `connect-src 'none'` stops the page's scripts from making any network request
+- All generation logic runs in the browser — passwords never touch a server or storage
+- Passwords are never logged, transmitted, or persisted beyond the current tab
+- An anonymous visit count is recorded with a GoatCounter image pixel, so no third-party JavaScript runs on the page
+- A Content-Security-Policy limits the page's scripts to one network destination: the visitor-count endpoint
 
 ---
 

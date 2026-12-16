@@ -475,11 +475,54 @@
     regeneratePassword({ announce: false });
   }
 
+  function showVisitorCount() {
+    const box = document.querySelector(".visitor-counter");
+    const out = document.getElementById("visitor-count");
+    const pixel = document.querySelector("img[data-goatcounter]");
+    if (!box || !out || !pixel) return;
+
+    // Host and path both come from the beacon pixel, so they live in one place.
+    const endpoint = pixel.dataset.goatcounter;
+    let path;
+    try {
+      // Query exactly the path the pixel records (the canonical path,
+      // "/password-generator/"), never location.pathname: a visit to
+      // /password-generator/index.html is still filed under the canonical path.
+      path = new URL(pixel.src).searchParams.get("p");
+    } catch {
+      return;
+    }
+    if (!endpoint || !path) return;
+
+    // Per-path, NOT /counter/TOTAL.json, which sums every site on this
+    // GoatCounter account and would report other projects' traffic as this one's.
+    //
+    // ?start= is a fixed date before this page's first pageview, so the count
+    // stays all-time; it only gives the response its own cache key, sidestepping
+    // a "no data" 404 that GoatCounter may have cached before the first visit.
+    // Never use a rolling period like `week` or `year`.
+    const START = "2026-01-01";
+
+    fetch(`${endpoint.replace(/\/count$/, "")}/counter/${encodeURIComponent(path)}.json?start=${START}`)
+      .then((res) => (res.ok ? res.json() : Promise.reject(new Error("bad status"))))
+      .then((data) => {
+        // `count` arrives pre-formatted with thousands separators; render as-is.
+        if (data && data.count != null) {
+          out.textContent = String(data.count);
+          box.hidden = false;
+        }
+      })
+      .catch(() => {
+        // Purely decorative: stay hidden when blocked, offline or unavailable.
+      });
+  }
+
   function init() {
     applyTheme(getInitialTheme());
     subscribeToSystemThemeChanges();
     updateLengthValue();
     handleSettingsChange();
+    showVisitorCount();
 
     elements.themeToggle.addEventListener("click", handleThemeToggle);
     elements.form.addEventListener("submit", handleGenerate);

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https://yvj.goatcounter.com; connect-src https://yvj.goatcounter.com; base-uri 'none'; form-action 'none'">
   <title>Password Generator | Privacy-First Client-Side Tool</title>
   <meta name="description" content="Generate strong random passwords locally in your browser. Privacy-first, fast, accessible, and completely client-side.">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -23,7 +23,7 @@
   <meta property="og:image:alt" content="Password Generator: strong passwords, built in your browser.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Password Generator">
-  <meta name="twitter:description" content="Generate secure passwords locally — nothing leaves your browser.">
+  <meta name="twitter:description" content="Generate secure passwords locally — they never leave your browser.">
   <meta name="twitter:image" content="https://iamyvj.github.io/password-generator/og-image.png">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -77,7 +77,7 @@
         <p class="eyebrow">Client-side · Private · Instant</p>
         <h1>Strong passwords,<br>built in your browser.</h1>
         <p class="hero-sub">
-          Nothing is sent to a server. Nothing is stored.<br>
+          Passwords are never sent to a server or stored.<br>
           Just fast, local password generation.
         </p>
       </div>
@@ -90,8 +90,8 @@
 
           <article class="landing-card">
             <p class="card-eyebrow">Privacy</p>
-            <h2>Everything stays on your device</h2>
-            <p>No API calls, no accounts, no logging. The password generation runs entirely inside your browser tab.</p>
+            <h2>Your passwords stay on your device</h2>
+            <p>No accounts, and passwords are never logged or sent anywhere. Only an anonymous visit count is recorded.</p>
           </article>
 
           <article class="landing-card">
@@ -255,8 +255,25 @@
         <a href="https://iamyvj.github.io" target="_blank" rel="noopener noreferrer">Yashvardhan Jain</a>
         — privacy-first, client-side password generator.
       </p>
+      <p class="visitor-counter" hidden>
+        <span id="visitor-count" class="visitor-count">—</span> visitors
+      </p>
     </div>
   </footer>
+
+  <!--
+    Visit beacon: a GoatCounter image pixel instead of gc.zgo.at/count.js, so no
+    third-party JavaScript ever runs on a page that displays passwords. p= must
+    match the canonical URL's path; script.js reads it back from here so the
+    visitor counter queries exactly the path this pixel records. Must stay
+    above script.js, which looks it up when it runs.
+  -->
+  <img
+    class="goatcounter-pixel"
+    hidden
+    alt=""
+    data-goatcounter="https://yvj.goatcounter.com/count"
+    src="https://yvj.goatcounter.com/count?p=%2Fpassword-generator%2F">
 
   <script src="script.js"></script>
 </body>
